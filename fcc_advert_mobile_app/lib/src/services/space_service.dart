@@ -4,18 +4,6 @@ import "../client.dart";
 import 'package:dio/dio.dart';
 
 class SpaceService{
-
-  // axiosClient
-  //     .get(⁠ /spaces ⁠, {
-  // params: {
-  // page: currentPage,
-  // limit: perPage,
-  // search: searchQuery,
-  // from_date: fromDate,
-  // to_date: toDate,
-  // agent: selectedAgent,
-  // },
-  // })
   Future<dynamic> get(String? page, String? limit, String? search)async{
     try{
       final response = await apiClient.get(

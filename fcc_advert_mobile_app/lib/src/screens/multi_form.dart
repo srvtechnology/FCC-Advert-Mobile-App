@@ -93,22 +93,36 @@ class _MultiFormState extends State<MultiForm> {
         },
       ),
 
-      CustomTextField(
-        value: requestBody['agent_rate_name'] != null ? FormConstants.getAgentNameById(requestBody["agent_rate_name"],) : "",
-        label: "Select Agent Rate",
-        hintText: "Select Agent Rate",
-        buttonType: "dropdown",
-        dropdownData: FormConstants.agentNameList,
-        suffixIconInside: Icons.arrow_drop_down,
-        onSuffixIconTap: (value) {
-          print(value);
-          requestBody["agent_rate_name"] = value.value;
+      FutureBuilder<List<OptionItem>>(
+        future: FormConstants.getAgentNameList(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return SizedBox();
+          } else if (snapshot.hasError) {
+            return Text("Error loading agents");
+          } else {
+            final dropdownItems = snapshot.data ?? [];
+
+            return CustomTextField(
+              value: requestBody['agent_rate_name'] != null
+                  ? FormConstants.getAgentNameById(requestBody["agent_rate_name"])
+                  : "",
+              label: "Select Agent Rate",
+              hintText: "Select Agent Rate",
+              buttonType: "dropdown",
+              dropdownData: dropdownItems,
+              suffixIconInside: Icons.arrow_drop_down,
+              onSuffixIconTap: (value) {
+                print(value);
+                requestBody["agent_rate_name"] = value.value;
+              },
+            );
+          }
         },
       ),
 
       CustomTextField(
-        value:
-            requestBody["data_collection_date"] != null
+        value: requestBody["data_collection_date"] != null
                 ? TimeUtils.getTime(requestBody["data_collection_date"])
                 : "",
         label: "Data collection date",
@@ -138,6 +152,30 @@ class _MultiFormState extends State<MultiForm> {
         onSuffixIconTap: (value) {
           print(value);
           requestBody["name_of_advertise_agent_company_or_person"] = value.name;
+        },
+      ),
+      CustomTextField(
+        value: requestBody["business_name"] ?? "",
+        label: "Business Name",
+        hintText: "Enter Business Name",
+        onTextChanged: (value) {
+          requestBody["business_name"] = value;
+        },
+      ),
+      CustomTextField(
+        value: requestBody["business_address"] ?? "",
+        label: "Business Address",
+        hintText: "Enter Business Address",
+        onTextChanged: (value) {
+          requestBody["business_address"] = value;
+        },
+      ),
+      CustomTextField(
+        value: requestBody["business_contact"] ?? "",
+        label: "Business Contact No / Email",
+        hintText: "Enter Business Contact No / Email",
+        onTextChanged: (value) {
+          requestBody["business_contact"] = value;
         },
       ),
       CustomTextField(

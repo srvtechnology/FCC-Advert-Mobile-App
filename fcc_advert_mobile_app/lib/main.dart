@@ -9,12 +9,11 @@ import 'package:fcc_advert_mobile_app/src/utils/main_form_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await localStorageService.init(); // Important
+  await localStorageService.init();
   runApp(MyApp());
 }
 

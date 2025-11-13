@@ -12,6 +12,7 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
     <queries>
         <intent>
             <action android:name="android.intent.action.VIEW" />
@@ -29,7 +30,7 @@
 
         <uses-library android:name="org.webrtc" android:required="false"/>
         <activity
-            android:label="FCC AMS"
+            android:label="WARDC ePMS"
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"

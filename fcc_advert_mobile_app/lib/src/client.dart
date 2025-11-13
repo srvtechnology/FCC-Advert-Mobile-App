@@ -13,7 +13,8 @@ class ApiClient {
   ApiClient() {
     _dio = Dio(
       BaseOptions(
-        baseUrl: "https://staging.fccadmin.org/server/api",
+        baseUrl: "https://wardc.srvtechnology.com/public/api",
+       // baseUrl: "https://fccadmin.org/server/api",
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 10),
         headers: {

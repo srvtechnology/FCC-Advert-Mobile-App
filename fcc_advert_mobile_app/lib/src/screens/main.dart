@@ -53,7 +53,7 @@ class _AdvertisementListPageState extends State<AdvertisementListPage> {
           currentPage.toString(),
           "",
           ""
-      ); // Replace with your API endpoint
+      );
       print(response["data"]);
       if (response["status"] == 200) {
         print("refresh");
@@ -281,6 +281,7 @@ class AdData {
   final String? businessName;
   final String? businessAddress;
   final String? businessContact;
+  final String? agentRateName;
   final int? createdUserId;
   final CreatedByUser? createdByUser;
 
@@ -327,6 +328,7 @@ class AdData {
     this.businessContact,
     this.createdUserId,
     this.createdByUser,
+    this.agentRateName
   });
 
   factory AdData.fromJson(Map<String, dynamic> json) {
@@ -372,6 +374,7 @@ class AdData {
       businessAddress: json['business_address'],
       businessContact: json['business_contact'],
       createdUserId: json['created_user_id'],
+      agentRateName:json['agent_rate_name'] ,
       createdByUser: json['created_by_user'] != null
           ? CreatedByUser.fromJson(json['created_by_user'])
           : null,

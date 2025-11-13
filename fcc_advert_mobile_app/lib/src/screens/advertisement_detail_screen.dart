@@ -158,6 +158,9 @@ class _AdvertisementDetailPageState extends State<AdvertisementDetailPage> {
               "Space category: ${FormConstants.getSpaceCategoryNameById(ad.spaceCategoryId) ?? "NA"}",
             ),
             _customText(
+              "Agent Rate: ${FormConstants.getAgentRate(ad.agentRateName) ?? "NA"}",
+            ),
+            _customText(
               "Data collection date: ${TimeUtils.getTime(ad.dataCollectionDate!) ?? "NA"}",
             ),
             _customText(
@@ -166,6 +169,12 @@ class _AdvertisementDetailPageState extends State<AdvertisementDetailPage> {
             _customText(
               "Advertisement agent/company: ${ad.advertiseAgent ?? "NA"}",
             ),
+
+
+
+            _customText("Business Name: ${ad.businessName ?? "NA"}"),
+            _customText("Business Address: ${ad.businessAddress ?? "NA"}"),
+            _customText("Business Contact / email: ${ad.businessContact?? "NA"}"),
             _customText("Contact person: ${ad.contactPerson ?? "NA"}"),
             _customText("Telephone: ${ad.telephone ?? "NA"}"),
             _customText("Email: ${ad.email ?? "NA"}"),
@@ -231,6 +240,10 @@ class _AdvertisementDetailPageState extends State<AdvertisementDetailPage> {
             _customText(
               "Position of Billboard: ${ad.positionOfBillboard ?? "NA"}",
             ),
+
+            _customText("Type of advertisement: ${ad.typeOfAdvertisement ?? "NA"}"),
+            _customText(" Clearance Height : ${ad.clearanceHeight ?? "NA"}"),
+            _customText(" No. of advertisement sides : ${ad.advertisementSides ?? "NA"}"),
             _customText("Length: ${ad.length ?? "NA"}"),
             _customText("Width: ${ad.width ?? "NA"}"),
             _customText("Area: ${ad.area ?? "NA"}"),

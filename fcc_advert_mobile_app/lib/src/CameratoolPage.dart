@@ -30,11 +30,14 @@ class _CameraToolPageState extends State<CameraToolPage> {
 
   Future<void> fetchCacheData() async {
     try {
-      final response = await _dio.get('https://fccadmin.org/server/api/get-cache');
+      // final response = await _dio.get('https://fccadmin.org/server/api/get-cache');
+      final response = await _dio.get(
+        'https://fccadmin.org/server/api/get-cache',
+      );
       if (response.statusCode == 200) {
         final result = response.data;
         print("📦 Dio Response: $result");
-         Navigator.pop(context, result);
+        Navigator.pop(context, result);
       } else {
         print("❌ Dio error: ${response.statusCode}");
       }
@@ -51,25 +54,16 @@ class _CameraToolPageState extends State<CameraToolPage> {
         initialUrlRequest: URLRequest(url: WebUri(widget.url)),
         initialSettings: InAppWebViewSettings(
           javaScriptEnabled: true,
+          mediaPlaybackRequiresUserGesture: false,
           useHybridComposition: true,
-          allowFileAccess: true,
-          allowContentAccess: true,
+          allowsInlineMediaPlayback: true,
+          allowsPictureInPictureMediaPlayback: true,
         ),
-        androidOnPermissionRequest: (controller, origin, resources) async {
-          return PermissionRequestResponse(
-            resources: resources,
-            action: PermissionRequestResponseAction.GRANT,
-          );
-        },
-        onWebViewCreated: (controller) {
-          _webViewController = controller;
-
-          controller.addJavaScriptHandler(
-            handlerName: 'onImageAnalyzed',
-            callback: (args) {
-              final result = args[0];
-              print("✅ JS Handler: height = ${result['height']}, width = ${result['width']}");
-            },
+        onPermissionRequest: (controller, request) async {
+          debugPrint("⚠️ Permission request for: ${request.resources}");
+          return PermissionResponse(
+            resources: request.resources,
+            action: PermissionResponseAction.GRANT,
           );
         },
         onConsoleMessage: (controller, message) {
@@ -80,7 +74,9 @@ class _CameraToolPageState extends State<CameraToolPage> {
             try {
               final jsonStr = msg.replaceFirst("HEIGHT_WIDTH:", "");
               final data = jsonDecode(jsonStr);
-              print("📐 Parsed: Height = ${data['height']}, Width = ${data['width']}");
+              print(
+                "📐 Parsed: Height = ${data['height']}, Width = ${data['width']}",
+              );
 
               // 🔁 Call GET API using Dio
               fetchCacheData();

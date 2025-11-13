@@ -58,7 +58,7 @@ class _OTPScreenState extends State<OTPScreen> {
                             Expanded(
                                 flex: 4,
                                 child: customHeader(
-                                    title: "FCC ADVERT SYSTEM",
+                                    title: "WARDC ePMS SYSTEM",
                                     resolutionText: "Data collection App"
                                 )
                             ),
